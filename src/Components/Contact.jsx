@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-const FORMSUBMIT_ENDPOINT =
-  "https://formsubmit.co/ajax/karthikgodige7@gmail.com";
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_ACCESS_KEY = "13414d93-8558-4331-8f87-0e06150e9547";
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -44,39 +44,27 @@ function Contact() {
     setStatusMessage("");
 
     try {
-      const payload = new FormData();
-      payload.append("name", formData.name.trim());
-      payload.append("email", formData.email.trim());
-      payload.append("message", formData.message.trim());
-      payload.append(
-        "_subject",
-        `Portfolio enquiry from ${formData.name.trim()}`
-      );
-      payload.append("_template", "table");
-      payload.append("_captcha", "false");
-      payload.append("_honey", "");
-
-      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
         headers: {
+          "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: payload,
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim(),
+          subject: `Portfolio enquiry from ${formData.name.trim()}`,
+          from_name: "Karthik Godige Portfolio",
+          botcheck: "",
+        }),
       });
 
       const data = await response.json().catch(() => ({}));
-      const isSuccess = data.success === "true" || data.success === true;
 
-      if (!response.ok || !isSuccess) {
-        const msg = typeof data.message === "string" ? data.message : "";
-        if (msg.toLowerCase().includes("activat")) {
-          setStatus("error");
-          setStatusMessage(
-            "One-time setup needed: check karthikgodige7@gmail.com (including Spam) and click FormSubmit's 'Activate Form' link, then try again."
-          );
-          return;
-        }
-        throw new Error(msg || "Submission failed");
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Submission failed");
       }
 
       setStatus("success");
@@ -87,7 +75,7 @@ function Contact() {
     } catch {
       setStatus("error");
       setStatusMessage(
-        "Couldn't reach the mail relay right now (browser/network block). You can send it directly via email below."
+        "Couldn't send right now — please try again or use the direct email link below."
       );
     }
   };
