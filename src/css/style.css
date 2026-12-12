@@ -5764,6 +5764,14 @@ body {
   color: #991b1b;
 }
 
+.contact-fallback-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: 700;
+  color: #991b1b;
+  text-decoration: underline;
+}
+
 .contact-submit:disabled {
   opacity: 0.7;
   cursor: wait;

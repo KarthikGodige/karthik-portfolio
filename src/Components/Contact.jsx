@@ -44,25 +44,39 @@ function Contact() {
     setStatusMessage("");
 
     try {
+      const payload = new FormData();
+      payload.append("name", formData.name.trim());
+      payload.append("email", formData.email.trim());
+      payload.append("message", formData.message.trim());
+      payload.append(
+        "_subject",
+        `Portfolio enquiry from ${formData.name.trim()}`
+      );
+      payload.append("_template", "table");
+      payload.append("_captcha", "false");
+      payload.append("_honey", "");
+
       const response = await fetch(FORMSUBMIT_ENDPOINT, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify({
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          message: formData.message.trim(),
-          _subject: `Portfolio enquiry from ${formData.name.trim()}`,
-          _template: "table",
-        }),
+        body: payload,
       });
 
       const data = await response.json().catch(() => ({}));
+      const isSuccess = data.success === "true" || data.success === true;
 
-      if (!response.ok || data.success === "false") {
-        throw new Error(data.message || "Submission failed");
+      if (!response.ok || !isSuccess) {
+        const msg = typeof data.message === "string" ? data.message : "";
+        if (msg.toLowerCase().includes("activat")) {
+          setStatus("error");
+          setStatusMessage(
+            "One-time setup needed: check karthikgodige7@gmail.com (including Spam) and click FormSubmit's 'Activate Form' link, then try again."
+          );
+          return;
+        }
+        throw new Error(msg || "Submission failed");
       }
 
       setStatus("success");
@@ -73,7 +87,7 @@ function Contact() {
     } catch {
       setStatus("error");
       setStatusMessage(
-        "Couldn't send right now — please try again or email me directly at karthikgodige7@gmail.com."
+        "Couldn't reach the mail relay right now (browser/network block). You can send it directly via email below."
       );
     }
   };
@@ -222,6 +236,16 @@ function Contact() {
                 <div className="contact-feedback is-error" role="alert">
                   <strong>Delivery issue</strong>
                   <p>{statusMessage}</p>
+                  <a
+                    href={`mailto:karthikgodige7@gmail.com?subject=${encodeURIComponent(
+                      `Portfolio enquiry from ${formData.name || "Visitor"}`
+                    )}&body=${encodeURIComponent(
+                      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+                    )}`}
+                    className="contact-fallback-link"
+                  >
+                    Open in email app instead ↗
+                  </a>
                 </div>
               )}
 
