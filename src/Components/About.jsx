@@ -7,18 +7,18 @@ function About() {
     },
     {
       icon: "💻",
-      title: "Current Focus",
-      text: "Full Stack Development + AI/ML",
+      title: "Core Stack",
+      text: "HTML5, CSS3, JavaScript (ES6+), React & Node.js",
     },
     {
-      icon: "🧠",
-      title: "Learning",
-      text: "DSA, Data Science & Machine Learning",
+      icon: "🌐",
+      title: "Shipped Web Apps",
+      text: "3+ Live Deployments with REST APIs & Real-Time Features",
     },
     {
       icon: "🚀",
       title: "Goal",
-      text: "Build useful software and grow as a developer",
+      text: "Contribute clean, responsive code on an engineering team",
     },
   ];
 
@@ -47,17 +47,11 @@ function About() {
             </p>
 
             <p>
-              I'm currently focused on <strong>Full Stack Development</strong>,
-              while exploring <strong>
-                Artificial Intelligence, Machine Learning, Data Science,
-                and Data Structures &amp; Algorithms.
-              </strong>
+              I'm currently focused on <strong>Modern Web &amp; Full Stack Development</strong> — building responsive interfaces with <strong>HTML5, CSS3, JavaScript (ES6+), and React</strong>, backed by <strong>Node.js, Express, REST APIs, and MongoDB/MySQL</strong>, while continuously strengthening my foundations in <strong>Data Structures &amp; Algorithms</strong> and <strong>AI/ML</strong>.
             </p>
 
             <p>
-              I believe the best way to learn is by building. Through
-              hands-on projects, I enjoy experimenting with technologies,
-              solving problems, and turning ideas into working applications.
+              I believe the best way to grow as an engineer is by shipping real projects. From real-time MERN collaboration platforms to interactive browser apps and analytics dashboards, I enjoy writing clean, maintainable code and troubleshooting UI/UX details.
             </p>
           </div>
 

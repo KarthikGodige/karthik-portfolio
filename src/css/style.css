@@ -5223,3 +5223,199 @@ line-clamp: 3;
 .interactive-card:hover::after {
   opacity: 1;
 }
+
+/* =========================================================
+   24. PROJECT FILTER BAR, LIVE DEMO BUTTONS & LIVE BADGES
+   ========================================================= */
+
+.project-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.project-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-filter-btn:hover {
+  border-color: var(--dark);
+  color: var(--dark);
+  transform: translateY(-1px);
+}
+
+.project-filter-btn.is-active {
+  background: var(--dark);
+  color: #ffffff;
+  border-color: var(--dark);
+  box-shadow: 0 6px 16px rgba(17, 17, 17, 0.12);
+}
+
+.project-filter-btn .filter-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f0f0ed;
+  color: var(--muted);
+}
+
+.project-filter-btn.is-active .filter-count {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.compact-status-badge.is-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #eafaf1;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.live-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+  flex-shrink: 0;
+}
+
+.project-compact-card.is-featured-project {
+  border-color: rgba(240, 120, 67, 0.35);
+}
+
+.project-compact-card .compact-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-live-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  flex: 1;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.project-live-btn:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(240, 120, 67, 0.28);
+}
+
+.project-live-btn .github-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.project-live-btn:hover .github-arrow {
+  transform: translate(3px, -3px);
+}
+
+.compact-card-footer .project-github-btn {
+  flex: 1;
+  width: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.project-compact-card.is-visible {
+  opacity: 1 !important;
+  transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+  .project-compact-card .compact-card-footer {
+    flex-direction: column;
+  }
+
+  .project-live-btn,
+  .compact-card-footer .project-github-btn {
+    width: 100%;
+  }
+}
+
+/* Mobile Polish: Hamburger visibility, zero horizontal overflow, clean hero card stacking */
+html,
+body {
+  overflow-x: clip;
+}
+
+.menu-toggle {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: #ffffff;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .project-compact-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .hero-floating-label {
+    position: static;
+    width: 100%;
+    max-width: 320px;
+    margin: 14px auto 0;
+  }
+}

@@ -1,19 +1,38 @@
 const skillGroups = [
   {
-    title: "Programming Languages",
-    skills: ["Python", "Java", "C", "C++", "JavaScript"],
+    title: "Frontend & Web Development",
+    skills: [
+      "HTML5",
+      "CSS3",
+      "JavaScript (ES6+)",
+      "React",
+      "Responsive Design",
+      "React Router",
+      "Vite",
+    ],
   },
   {
-    title: "Frontend Development",
-    skills: ["HTML", "CSS", "JavaScript", "React"],
-  },
-  {
-    title: "Backend Development",
-    skills: ["Node.js", "Express.js", "REST APIs"],
+    title: "Backend & REST APIs",
+    skills: [
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "Socket.IO",
+      "JWT Auth",
+      "Flask",
+    ],
   },
   {
     title: "Databases",
-    skills: ["MySQL", "MongoDB", "Oracle", "SQL", "SQLite"],
+    skills: ["MongoDB", "MySQL", "PostgreSQL", "SQL", "SQLite"],
+  },
+  {
+    title: "Programming Languages",
+    skills: ["JavaScript", "Java", "Python", "C", "C++"],
+  },
+  {
+    title: "Tools & Workflow",
+    skills: ["Git", "GitHub", "Vercel", "VS Code", "Axios", "NetBeans"],
   },
   {
     title: "Data & Machine Learning",
@@ -23,12 +42,8 @@ const skillGroups = [
       "Scikit-learn",
       "OpenCV",
       "TF-IDF",
-      "Data Analysis",
+      "Streamlit",
     ],
-  },
-  {
-    title: "Tools & Workflow",
-    skills: ["Git", "GitHub", "VS Code", "NetBeans", "Streamlit"],
   },
 ];
 
@@ -40,8 +55,8 @@ function Skills() {
           <p className="section-label">TECHNICAL SKILLS</p>
           <h2>Tools I work with.</h2>
           <p>
-            Technologies I've studied and applied while learning
-            software development, building projects, and exploring data.
+            Technologies I use to design responsive interfaces, integrate
+            REST APIs, manage databases, and ship production web apps.
           </p>
         </div>
 

@@ -1,56 +1,56 @@
 const learningAreas = [
   {
     number: "01",
-    title: "Full Stack Development",
-    status: "Currently learning",
+    title: "Responsive Frontend & UI",
+    status: "Shipping",
     description:
-      "Developing full-stack applications using React, Node.js, Express, MongoDB, and MySQL.",
-    technologies: ["React", "Node.js", "Express", "MongoDB"],
+      "Crafting responsive React interfaces with semantic HTML5, modern CSS3, clean component structure, and smooth user interactions.",
+    technologies: ["React", "HTML5", "CSS3", "JavaScript (ES6+)"],
   },
   {
     number: "02",
-    title: "Data Structures & Algorithms",
-    status: "Currently learning",
+    title: "REST APIs & Full Stack",
+    status: "Shipping",
     description:
-      "Strengthening problem-solving skills through data structures, algorithms, and coding challenges.",
-    technologies: ["Java", "Python", "DSA", "Problem Solving"],
+      "Building Node.js and Express backends with JWT authentication, real-time Socket.IO features, and MongoDB/MySQL persistence.",
+    technologies: ["Node.js", "Express", "REST APIs", "MongoDB"],
   },
   {
     number: "03",
-    title: "AI & Machine Learning",
-    status: "Currently learning",
+    title: "Data Structures & Algorithms",
+    status: "Practicing daily",
     description:
-      "Building foundations in Python, data science, machine learning, and computer vision.",
-    technologies: ["Python", "Pandas", "Scikit-learn", "OpenCV"],
+      "Strengthening core problem-solving and algorithmic thinking in Java and JavaScript through LeetCode challenges.",
+    technologies: ["Java", "JavaScript", "DSA", "Problem Solving"],
   },
   {
     number: "04",
-    title: "Project Development",
+    title: "AI & Data Applications",
     status: "Building",
     description:
-      "Applying technical knowledge by creating practical applications and improving portfolio projects.",
-    technologies: ["React", "Python", "Full Stack", "Project Building"],
+      "Combining data analysis, machine learning, and computer vision with web dashboards to solve real-world problems.",
+    technologies: ["Python", "Pandas", "Scikit-learn", "OpenCV"],
   },
 ];
 
 const metrics = [
   {
     icon: "01",
-    metric: "392K+",
-    title: "Records Processed",
-    description: "Retail transactions analyzed and clustered",
+    metric: "3+",
+    title: "Live Web Apps",
+    description: "Deployed full-stack & JS apps on Vercel",
   },
   {
     icon: "02",
-    metric: "5,197",
-    title: "Books Indexed",
-    description: "TF-IDF NLP recommendation matrix",
-  },
-  {
-    icon: "03",
     metric: "6 Mos",
     title: "Industrial Training",
     description: "Software Development at AIML Services",
+  },
+  {
+    icon: "03",
+    metric: "392K+",
+    title: "Records Analyzed",
+    description: "Retail transactions clustered & mined",
   },
   {
     icon: "04",

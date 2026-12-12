@@ -24,10 +24,11 @@ const profiles = [
   },
   {
     number: "04",
-    name: "GeeksforGeeks",
-    description: "Data structures, algorithms, and technical concepts practice.",
-    link: "https://github.com/KarthikGodige",
+    name: "Live Web App",
+    description: "Try my flagship gamified MERN stack platform deployed live on Vercel.",
+    link: "https://community-ideas-platform.vercel.app",
     available: true,
+    cta: "Launch demo",
   },
 ];
 
@@ -66,8 +67,8 @@ function CodingProfiles() {
                   {profile.name === "LeetCode" && (
                     <img src="https://cdn.simpleicons.org/leetcode/FFA116" alt="LeetCode logo" />
                   )}
-                  {profile.name === "GeeksforGeeks" && (
-                    <img src="https://cdn.simpleicons.org/geeksforgeeks/2F8D46" alt="GeeksforGeeks logo" />
+                  {profile.name === "Live Web App" && (
+                    <img src="https://cdn.simpleicons.org/vercel/181717" alt="Vercel deployment logo" />
                   )}
                 </div>
 
@@ -82,7 +83,7 @@ function CodingProfiles() {
                 rel="noopener noreferrer"
                 className="coding-profile-link"
               >
-                Visit profile <span aria-hidden="true">↗</span>
+                {profile.cta || "Visit profile"} <span aria-hidden="true">↗</span>
               </a>
             </article>
           ))}

@@ -50,9 +50,9 @@ function Contact() {
             </h2>
 
             <p className="contact-description">
-              I'm open to internship opportunities, collaborations,
-              interesting projects, and conversations about technology.
-              Feel free to reach out.
+              I'm actively looking for Web Development and Full Stack
+              internship opportunities where I can contribute clean, responsive
+              code and learn from experienced engineers. Feel free to reach out.
             </p>
 
             <div className="contact-direct">

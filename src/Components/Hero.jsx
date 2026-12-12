@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import profileImage from "../assets/profile.jpg";
 
 const roles = [
-  "Full Stack Developer",
-  "AI/ML Enthusiast",
-  "Problem Solver",
-  "Data Science Learner",
+  "Web & Full Stack Developer",
+  "React & JavaScript Developer",
+  "REST API & Backend Builder",
+  "AI/ML & Data Science Learner",
 ];
 
 function Hero() {
@@ -47,13 +47,13 @@ function Hero() {
         <div className="hero-content">
           <div className="hero-status-pill">
             <span className="live-status-dot"></span>
-            <span>Available for SDE Internships &amp; Junior Roles</span>
+            <span>Open to Web Dev &amp; Full Stack Internships</span>
           </div>
 
           <p className="hero-greeting">
-            COMPUTER SCIENCE &amp; DATA SCIENCE STUDENT
+            WEB &amp; FULL STACK DEVELOPER · CS &amp; DATA SCIENCE
             <span className="mobile-subtitle">
-              FULL STACK DEVELOPMENT · AI/ML
+              REACT · JAVASCRIPT · NODE.JS · REST APIS
             </span>
           </p>
 
@@ -69,7 +69,7 @@ function Hero() {
           </h2>
 
           <p className="hero-description">
-            I build practical software applications and explore how web technologies, artificial intelligence, and data can solve real-world problems. I learn by building, testing, and improving projects.
+            I design and build responsive, production-ready web applications using React, modern JavaScript (ES6+), HTML5/CSS3, and Node.js REST APIs — focusing on clean code, intuitive UI/UX, and real-world problem solving.
           </p>
 
           <div className="hero-buttons">
@@ -134,8 +134,8 @@ function Hero() {
               </div>
 
               <div className="identity-info">
-                <strong>Building Digital Experiences</strong>
-                <span>Web Development · AI · Data</span>
+                <strong>Building Responsive Web Apps</strong>
+                <span>React · JavaScript · Node.js · REST APIs</span>
               </div>
 
               <div className="identity-bottom">
