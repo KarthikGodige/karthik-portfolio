@@ -5302,23 +5302,24 @@ line-clamp: 3;
 
 .project-compact-card .compact-card-footer {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  align-items: stretch;
+  gap: 8px;
 }
 
 .project-live-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 8px 14px;
+  gap: 5px;
+  padding: 8px 11px;
   background: var(--accent);
   border: 1px solid var(--accent);
   border-radius: 6px;
   color: #ffffff;
   text-decoration: none;
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 600;
+  white-space: nowrap;
   flex: 1;
   transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   position: relative;
@@ -5345,6 +5346,9 @@ line-clamp: 3;
 .compact-card-footer .project-github-btn {
   flex: 1;
   width: auto;
+  padding: 8px 11px;
+  font-size: 0.8rem;
+  white-space: nowrap;
   position: relative;
   z-index: 2;
 }
@@ -5417,5 +5421,368 @@ body {
     width: 100%;
     max-width: 320px;
     margin: 14px auto 0;
+  }
+}
+
+/* =========================================================
+   25. PROJECT PREVIEWS, CASE STUDY MODAL & AJAX CONTACT FORM
+   ========================================================= */
+
+.project-preview-frame {
+  display: block;
+  margin: -6px -6px 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e6e6e1;
+  background: #f5f5f2;
+  text-decoration: none;
+  position: relative;
+  z-index: 2;
+}
+
+.preview-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background: #efefe9;
+  border-bottom: 1px solid #e2e2dc;
+}
+
+.browser-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.browser-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: block;
+  background: #cbc9c0;
+}
+
+.browser-dots i:nth-child(1) {
+  background: #f87171;
+}
+
+.browser-dots i:nth-child(2) {
+  background: #fbbf24;
+}
+
+.browser-dots i:nth-child(3) {
+  background: #4ade80;
+}
+
+.browser-url {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #6b6b64;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview-image-wrap {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #141720;
+}
+
+.preview-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-compact-card:hover .preview-image-wrap img {
+  transform: scale(1.04);
+}
+
+.arch-preview-canvas {
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, #121826 0%, #1d263b 60%, #242d42 100%);
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.arch-preview-kicker {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #f4a27e;
+}
+
+.arch-flow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.arch-node-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.arch-node {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 4px 8px;
+  border-radius: 5px;
+}
+
+.arch-arrow {
+  color: #94a3b8;
+  font-size: 0.75rem;
+}
+
+.arch-endpoints {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.arch-endpoints code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+/* Case Study Button */
+.project-case-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  background: var(--accent-soft);
+  border: 1px solid #ffd8c7;
+  border-radius: 6px;
+  color: var(--accent-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+  position: relative;
+  z-index: 2;
+}
+
+.project-case-btn:hover {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Case Study Modal */
+.case-study-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 10000;
+}
+
+.case-study-content {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+  text-align: left;
+}
+
+.case-study-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.case-study-header h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin: 0 0 4px;
+  padding-right: 32px;
+}
+
+.case-study-subtitle {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+
+.case-study-image-wrap {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.case-study-image-wrap img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.case-study-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.case-study-block {
+  background: #f8f7f4;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.case-study-block h4,
+.case-study-highlights h4 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dark);
+  margin: 0 0 6px;
+}
+
+.case-study-block p {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #4b4b46;
+  margin: 0;
+}
+
+.case-study-highlights {
+  margin-bottom: 18px;
+}
+
+.case-study-highlights ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.case-study-highlights li {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #3f3f3a;
+}
+
+.case-study-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.case-study-actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0ed;
+}
+
+.case-study-actions .project-live-btn,
+.case-study-actions .project-github-btn {
+  flex: 1;
+  width: auto;
+}
+
+/* AJAX Contact Form States & Honeypot */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-feedback {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
+.contact-feedback strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.contact-feedback p {
+  margin: 0;
+}
+
+.contact-feedback.is-success {
+  background: #eafaf1;
+  border: 1px solid #a3e9c4;
+  color: #166534;
+}
+
+.contact-feedback.is-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.contact-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+@media (max-width: 640px) {
+  .case-study-content {
+    padding: 20px;
+  }
+
+  .case-study-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .case-study-actions {
+    flex-direction: column;
+  }
+
+  .project-case-btn {
+    width: 100%;
   }
 }

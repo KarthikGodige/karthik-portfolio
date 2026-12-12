@@ -1,12 +1,18 @@
 import { useState } from "react";
 
+const FORMSUBMIT_ENDPOINT =
+  "https://formsubmit.co/ajax/karthikgodige7@gmail.com";
+
 function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: "",
+    company: "",
   });
   const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | submitting | success | error
+  const [statusMessage, setStatusMessage] = useState("");
 
   const copyEmail = () => {
     navigator.clipboard.writeText("karthikgodige7@gmail.com");
@@ -20,20 +26,56 @@ function Contact() {
       ...previousData,
       [name]: value,
     }));
+    if (status === "error" || status === "success") {
+      setStatus("idle");
+      setStatusMessage("");
+    }
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const subject = encodeURIComponent(
-      `Portfolio enquiry from ${formData.name}`
-    );
+    // Honeypot spam trap
+    if (formData.company.trim() !== "") {
+      return;
+    }
 
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    );
+    setStatus("submitting");
+    setStatusMessage("");
 
-    window.location.href = `mailto:karthikgodige7@gmail.com?subject=${subject}&body=${body}`;
+    try {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim(),
+          _subject: `Portfolio enquiry from ${formData.name.trim()}`,
+          _template: "table",
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || data.success === "false") {
+        throw new Error(data.message || "Submission failed");
+      }
+
+      setStatus("success");
+      setStatusMessage(
+        "Thanks for reaching out! Your message has been sent directly to my inbox — I'll get back to you soon."
+      );
+      setFormData({ name: "", email: "", message: "", company: "" });
+    } catch {
+      setStatus("error");
+      setStatusMessage(
+        "Couldn't send right now — please try again or email me directly at karthikgodige7@gmail.com."
+      );
+    }
   };
 
   return (
@@ -59,10 +101,17 @@ function Contact() {
               <span className="contact-direct-label">DIRECT CONTACT</span>
 
               <div className="contact-direct-row">
-                <a href="mailto:karthikgodige7@gmail.com" className="contact-email-link">
+                <a
+                  href="mailto:karthikgodige7@gmail.com"
+                  className="contact-email-link"
+                >
                   ✉️ karthikgodige7@gmail.com
                 </a>
-                <button type="button" className="copy-pill-btn" onClick={copyEmail}>
+                <button
+                  type="button"
+                  className="copy-pill-btn"
+                  onClick={copyEmail}
+                >
                   {copied ? "Copied! ✓" : "Copy"}
                 </button>
               </div>
@@ -103,7 +152,21 @@ function Contact() {
             <form className="contact-form" onSubmit={handleSubmit}>
               <div className="contact-form-heading">
                 <h3>Send me a message</h3>
-                <p>I'll be happy to hear from you.</p>
+                <p>Delivered straight to my inbox — no mail app required.</p>
+              </div>
+
+              {/* Hidden honeypot field for spam protection */}
+              <div className="hp-field" aria-hidden="true">
+                <label htmlFor="contact-company">Company</label>
+                <input
+                  id="contact-company"
+                  name="company"
+                  type="text"
+                  tabIndex="-1"
+                  autoComplete="off"
+                  value={formData.company}
+                  onChange={handleChange}
+                />
               </div>
 
               <div className="contact-field">
@@ -115,6 +178,7 @@ function Contact() {
                   placeholder="Enter your name"
                   value={formData.name}
                   onChange={handleChange}
+                  disabled={status === "submitting"}
                   required
                 />
               </div>
@@ -128,6 +192,7 @@ function Contact() {
                   placeholder="Enter your email"
                   value={formData.email}
                   onChange={handleChange}
+                  disabled={status === "submitting"}
                   required
                 />
               </div>
@@ -137,20 +202,45 @@ function Contact() {
                 <textarea
                   id="contact-message"
                   name="message"
-                  placeholder="Tell me about your idea..."
+                  placeholder="Tell me about the role, project, or idea..."
                   rows="5"
                   value={formData.message}
                   onChange={handleChange}
+                  disabled={status === "submitting"}
                   required
                 />
               </div>
 
-              <button type="submit" className="contact-submit">
-                Open email to send <span>↗</span>
+              {status === "success" && (
+                <div className="contact-feedback is-success" role="status">
+                  <strong>Message sent ✓</strong>
+                  <p>{statusMessage}</p>
+                </div>
+              )}
+
+              {status === "error" && (
+                <div className="contact-feedback is-error" role="alert">
+                  <strong>Delivery issue</strong>
+                  <p>{statusMessage}</p>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                className="contact-submit"
+                disabled={status === "submitting"}
+              >
+                {status === "submitting" ? (
+                  "Sending message..."
+                ) : (
+                  <>
+                    Send message <span>↗</span>
+                  </>
+                )}
               </button>
 
               <p className="contact-form-note">
-                Your email application will open with your message ready.
+                Typically responds within 24 hours.
               </p>
             </form>
           </div>
