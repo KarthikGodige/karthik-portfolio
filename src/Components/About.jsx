@@ -13,7 +13,7 @@ function About() {
     {
       icon: "🌐",
       title: "Shipped Web Apps",
-      text: "3+ Live Deployments with REST APIs & Real-Time Features",
+      text: "4+ Live Deployments with AI, REST APIs & Real-Time Features",
     },
     {
       icon: "🚀",

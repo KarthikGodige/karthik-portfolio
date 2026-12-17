@@ -1,10 +1,45 @@
 import { useEffect, useRef, useState } from "react";
+import gaanyogiToursPreview from "../assets/projects/gaanyogi-tours.jpg";
 import communityIdeasPreview from "../assets/projects/community-ideas.jpg";
 import kamGamePreview from "../assets/projects/kam-game.jpg";
 
 const projects = [
   {
     number: "01",
+    title: "Gaanyogi Tours & Travels",
+    category: "AI WEB PLATFORM",
+    group: "web",
+    featured: true,
+    previewImage: gaanyogiToursPreview,
+    previewUrl: "gaanyogi-tours-ai.vercel.app",
+    description:
+      "Multi-role travel & ride automation platform featuring an AI tour recommendation engine (live match scoring), automated captain dispatch, dynamic fare/promo calculator, and Customer, Ride Captain & Admin portals.",
+    technologies: [
+      "React",
+      "Tailwind CSS",
+      "JavaScript (ES6+)",
+      "Context API",
+      "AI Scoring",
+      "Vite",
+    ],
+    status: "Live on Vercel",
+    liveDemo: "https://gaanyogi-tours-ai.vercel.app",
+    github: "https://github.com/KarthikGodige/gaanyogi-tours-ai",
+    caseStudy: {
+      subtitle: "3-in-1 AI Tour Recommender & Automated Ride Dispatch Platform",
+      challenge:
+        "Travel agencies struggle to match customers with budget-fit tour packages while coordinating driver assignments, fare calculations, promo codes, and customer notifications without manual phone back-and-forth.",
+      solution:
+        "Built an interactive React 19 + Tailwind CSS v4 multi-role prototype uniting Customer Portal, Ride Captain Dashboard, and Admin Panel under a shared Context API state engine with automatic localStorage persistence.",
+      highlights: [
+        "Engineered a live AI Tour Recommender scoring packages (42%–99% match) across destination search, budget slider, traveler count, and 8 interest tags with explainable match reasons.",
+        "Automated end-to-end ride workflows: generates unique Booking IDs, auto-assigns available captains, calculates vehicle surcharges & promo discounts, and fires cross-role alerts.",
+        "Added one-click Google Maps driving navigation and pre-filled WhatsApp dispatch deep-links for frictionless customer-to-captain handoff.",
+      ],
+    },
+  },
+  {
+    number: "02",
     title: "Community Ideas Platform",
     category: "FULL STACK WEB",
     group: "web",
@@ -38,11 +73,38 @@ const projects = [
     },
   },
   {
-    number: "02",
+    number: "03",
+    title: "Interactive Web Arcade (Kam-Game)",
+    category: "HTML5 · CSS3 · JS",
+    group: "web",
+    featured: false,
+    previewImage: kamGamePreview,
+    previewUrl: "kam-game.vercel.app",
+    description:
+      "Browser-based arcade game built with vanilla HTML5, CSS3, and modern JavaScript (ES6+) featuring custom game loops, DOM/Canvas animations, physics, and audio effects.",
+    technologies: ["HTML5", "CSS3", "JavaScript (ES6+)", "DOM & Canvas"],
+    status: "Live on Vercel",
+    liveDemo: "https://kam-game.vercel.app",
+    github: "https://github.com/KarthikGodige/Kam-Game",
+    caseStudy: {
+      subtitle: "Zero-Framework HTML5, CSS3 & Vanilla JavaScript Arcade",
+      challenge:
+        "Delivering 60fps arcade responsiveness, smooth physics, collision detection, and responsive touch/keyboard controls in pure browser APIs without relying on a game engine or UI framework.",
+      solution:
+        "Built a modular vanilla ES6+ game loop driving gravity, obstacle spawning, bounding-box collision checks, customizable character faces, score tracking, and synchronized audio/visual effects.",
+      highlights: [
+        "Pure HTML5, CSS3, and JavaScript (ES6+) implementation demonstrating strong core DOM manipulation, event handling, and animation timing.",
+        "Responsive glassmorphic dark UI supporting both desktop keyboard (Space/Click) and mobile tap controls.",
+        "Persisted personal high scores locally and added interactive customization controls (character picker and sound/visual feedback).",
+      ],
+    },
+  },
+  {
+    number: "04",
     title: "Full-Stack Product & Auth App",
     category: "REACT · REST API",
     group: "web",
-    featured: true,
+    featured: false,
     previewArchitecture: {
       url: "fullstack-frontend-one-liart.vercel.app",
       nodes: ["React SPA", "JWT Auth", "Express REST", "MongoDB"],
@@ -75,34 +137,7 @@ const projects = [
     },
   },
   {
-    number: "03",
-    title: "Interactive Web Arcade (Kam-Game)",
-    category: "HTML5 · CSS3 · JS",
-    group: "web",
-    featured: false,
-    previewImage: kamGamePreview,
-    previewUrl: "kam-game.vercel.app",
-    description:
-      "Browser-based arcade game built with vanilla HTML5, CSS3, and modern JavaScript (ES6+) featuring custom game loops, DOM/Canvas animations, physics, and audio effects.",
-    technologies: ["HTML5", "CSS3", "JavaScript (ES6+)", "DOM & Canvas"],
-    status: "Live on Vercel",
-    liveDemo: "https://kam-game.vercel.app",
-    github: "https://github.com/KarthikGodige/Kam-Game",
-    caseStudy: {
-      subtitle: "Zero-Framework HTML5, CSS3 & Vanilla JavaScript Arcade",
-      challenge:
-        "Delivering 60fps arcade responsiveness, smooth physics, collision detection, and responsive touch/keyboard controls in pure browser APIs without relying on a game engine or UI framework.",
-      solution:
-        "Built a modular vanilla ES6+ game loop driving gravity, obstacle spawning, bounding-box collision checks, customizable character faces, score tracking, and synchronized audio/visual effects.",
-      highlights: [
-        "Pure HTML5, CSS3, and JavaScript (ES6+) implementation demonstrating strong core DOM manipulation, event handling, and animation timing.",
-        "Responsive glassmorphic dark UI supporting both desktop keyboard (Space/Click) and mobile tap controls.",
-        "Persisted personal high scores locally and added interactive customization controls (character picker and sound/visual feedback).",
-      ],
-    },
-  },
-  {
-    number: "04",
+    number: "05",
     title: "Enterprise Quiz System",
     category: "FULL STACK · INDUSTRIAL",
     group: "web",
@@ -115,7 +150,7 @@ const projects = [
     github: "https://github.com/KarthikGodige/QUIZ-SYSTEM",
   },
   {
-    number: "05",
+    number: "06",
     title: "Smart Retail Data Mining",
     category: "DATA ANALYTICS",
     group: "ai",
@@ -128,7 +163,7 @@ const projects = [
     github: "https://github.com/KarthikGodige/Smart_Retail_Data_Mining",
   },
   {
-    number: "06",
+    number: "07",
     title: "Face Recognition Attendance System",
     category: "COMPUTER VISION",
     group: "ai",
@@ -142,7 +177,7 @@ const projects = [
       "https://github.com/KarthikGodige/Face-Recognition-Attendance-System",
   },
   {
-    number: "07",
+    number: "08",
     title: "Personalized Book Recommendation System",
     category: "NLP · MACHINE LEARNING",
     group: "ai",
@@ -156,7 +191,7 @@ const projects = [
       "https://github.com/KarthikGodige/Personalized_Book_Recommendation_System",
   },
   {
-    number: "08",
+    number: "09",
     title: "AI for Smart Academic Management",
     category: "HACKATHON PROJECT",
     group: "ai",

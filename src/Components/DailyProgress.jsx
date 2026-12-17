@@ -36,9 +36,9 @@ const learningAreas = [
 const metrics = [
   {
     icon: "01",
-    metric: "3+",
+    metric: "4+",
     title: "Live Web Apps",
-    description: "Deployed full-stack & JS apps on Vercel",
+    description: "Deployed React, Tailwind & full-stack apps on Vercel",
   },
   {
     icon: "02",

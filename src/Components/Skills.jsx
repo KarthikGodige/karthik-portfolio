@@ -6,6 +6,7 @@ const skillGroups = [
       "CSS3",
       "JavaScript (ES6+)",
       "React",
+      "Tailwind CSS",
       "Responsive Design",
       "React Router",
       "Vite",
